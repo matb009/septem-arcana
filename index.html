@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Sociedad de los Siete Secretos</title>
+<meta name="description" content="Portal privado de la Sociedad de los Siete Secretos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151b15">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Septem Arcana">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/cinzel-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/eb-garamond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:24px;text-align:center">El portal necesita JavaScript activado.</p></noscript>
+<div class="portal">
+  <div class="topbar">
+    <button class="chip" id="inventory" type="button">Sellos</button>
+    <button class="chip" id="sound" type="button" aria-pressed="false">Sonido: no</button>
+  </div>
+
+  <header class="society">
+    <p class="label">LA SOCIEDAD DE LOS SIETE SECRETOS</p>
+    <svg class="emblem" id="emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema de la Sociedad">
+      <g fill="none" stroke="#c7ad77" class="rings">
+        <circle cx="60" cy="60" r="57" stroke-width="1.2" pathLength="1"/>
+        <circle cx="60" cy="60" r="52.5" stroke-width=".6" pathLength="1"/>
+      </g>
+      <g fill="#c7ad77" id="rays"></g>
+      <g id="eye">
+        <path class="lid" d="M26 60 Q60 26 94 60 Q60 94 26 60Z" fill="#151b15" stroke="#c7ad77" stroke-width="2" pathLength="1"/>
+        <g class="iris">
+          <circle cx="60" cy="60" r="13" fill="#c7ad77"/>
+          <circle cx="60" cy="60" r="13" fill="none" stroke="#151b15" stroke-width="1" stroke-dasharray="1.5 2.2"/>
+          <circle cx="60" cy="60" r="5.5" fill="#151b15"/>
+          <circle cx="63.5" cy="56.5" r="1.6" fill="#eee3ca" opacity=".8"/>
+        </g>
+      </g>
+    </svg>
+  </header>
+
+  <div class="frame">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <section id="screen" aria-live="polite" aria-labelledby="heading"></section>
+    <div class="seals" aria-label="Sellos recuperados">
+      <div class="seal-row" id="seals"></div>
+      <p class="count" id="count"></p>
+    </div>
+  </div>
+
+  <footer>
+    <small id="status" role="status"></small>
+    <button class="council" id="council" type="button" aria-label="Acceso del Consejo">◈</button>
+  </footer>
+</div>
+
+<dialog id="modal" aria-labelledby="modaltitle"><div id="modalbody"></div></dialog>
+<div id="dim" aria-hidden="true"></div>
+
+<script src="missions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
